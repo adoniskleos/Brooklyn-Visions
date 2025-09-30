@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Brooklyn Visions</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brooklyn Visions — Inicio</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --text:#111217;
+  --muted:#6b6f74;
+  --accent:#2fc5c9;
+  --max-w:1100px;
+}
+[data-theme="dark"]{
+  --bg:#111217;
+  --text:#f0f0f0;
+  --muted:#aaa;
+  --accent:#2fc5c9;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:Lato, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  padding:40px 20px;
+  display:flex;
+  justify-content:center;
+  transition: background 0.3s,color 0.3s;
+}
+.container{width:100%;max-width:var(--max-w);}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px;}
+nav{display:flex;gap:18px;align-items:center;justify-content:flex-end;flex:1;}
+nav a, #dark-mode-btn{text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:6px 10px;border-radius:6px;cursor:pointer;}
+nav a:hover,#dark-mode-btn:hover{color:var(--text);background:rgba(47,197,201,0.08)}
+.main{display:grid;grid-template-columns:2fr 1fr;gap:28px;align-items:start;}
+.lead-article{padding:28px;border-radius:12px;border:1px solid var(--accent);}
+.lead-article .kicker{color:var(--accent);font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.lead-article h2{font-family:'Courier New', monospace;margin:0 0 10px;font-size:28px;position:relative;padding-bottom:6px;}
+.lead-article h2::after{content:'';position:absolute;left:0;bottom:0;width:60px;height:3px;background:var(--accent);border-radius:2px;}
+.lead-article .cover{width:100%;height:260px;border-radius:8px;overflow:hidden;margin-bottom:16px;background:#f7f9f9;display:flex;align-items:center;justify-content:center;border:1px solid rgba(47,197,201,0.2)}
+.lead-article .cover img{width:100%;height:100%;object-fit:cover;display:block;background:#fff}
+.lead-article p{margin:0;color:var(--muted)}
+.side{display:flex;flex-direction:column;gap:18px;}
+.side .secondary{padding:18px;border-radius:10px;border:1px solid var(--accent);}
+.secondary h3{margin:0 0 8px;font-size:18px;font-family:'Courier New', monospace;position:relative;padding-bottom:4px;}
+.secondary h3::after{content:'';position:absolute;left:0;bottom:0;width:40px;height:2px;background:var(--accent);border-radius:2px;}
+.secondary .cover{width:100%;height:120px;border-radius:6px;overflow:hidden;margin-bottom:10px;background:#f7f9f9;display:flex;align-items:center;justify-content:center;border:1px solid rgba(47,197,201,0.2);}
+.secondary .cover img{width:100%;height:100%;object-fit:cover;display:block;background:#fff;}
+.views{color:var(--accent); font-weight:bold; margin-bottom:4px;}
+.comments {margin-top:10px;}
+.comment-item{padding:4px 0;border-bottom:1px solid rgba(0,0,0,0.1);font-size:14px;}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--accent);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.socials{display:flex;gap:12px}
+.socials a{font-weight:700;text-decoration:none;color:var(--accent);font-size:14px}
+@media (max-width:900px){.main{grid-template-columns:1fr;}.lead-article .cover{height:180px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div style="flex:1"></div>
+  <div class="brand" style="text-align:center;flex:1;position:relative;">
+    <h1 style="font-family:'Courier New', monospace; margin:0; font-size:28px; letter-spacing:0.4px; color:var(--text); position:relative; padding-bottom:8px;">Brooklyn Visions</h1>
+    <div style="width:60px; height:3px; background:#2fc5c9; margin:4px auto 0; border-radius:2px;"></div>
+    <small style="display:block; color:var(--muted); font-size:12px; margin-top:4px;">Periódico escolar — Brooklyn Visions</small>
+  </div>
+  <nav aria-label="Navegación principal">
+    <div class="nav-right">
+      <a id="toggle-news" onclick="toggleNews()">Noticias pasadas</a>
+      <a onclick="scrollToMembers()">Miembros</a>
+      <span id="dark-mode-btn" onclick="toggleDarkMode()">🌓</span>
+    </div>
+  </nav>
+</header>
+
+<main class="main">
+  <!-- Noticias recientes -->
+  <article class="lead-article" id="recent-news">
+    <div class="kicker">Noticia reciente</div>
+    <h2>Villano disfrazado de payaso explota hospital con todos adentro</h2>
+    <div class="views">👁 <span class="view-number">5421</span> vistas</div>
+    <div class="cover"><img src="" alt="Imagen placeholder"/></div>
+    <p>Un villano disfrazado de payaso ha causado una explosión en el hospital central, poniendo en riesgo a todos los pacientes. Vecinos cuentan que escucharon un estruendo tremendo y vieron humo saliendo del edificio</p>
+    <div class="comments">
+      <div class="comment-item">Increíble, espero que todos estén bien!</div>
+      <div class="comment-item">¿Cómo puede pasar algo así en nuestra ciudad?</div>
+      <div class="comment-item">El villano parece sacado de una película de terror.</div>
+    </div>
+  </article>
+
+  <article class="lead-article" id="past-news" style="display:none;">
+    <div class="kicker">Noticia pasada</div>
+    <h2>Spider-Boy salva banco</h2>
+    <div class="views">👁 <span class="view-number">15234</span> vistas</div>
+    <div class="cover"><img src="" alt="Imagen placeholder"/></div>
+    <p>Spider-Boy intervino en un intento de robo al banco central, deteniendo a los delincuentes y asegurando que ningún civil resultara herido. Testigos relatan que vieron al joven héroe balanceándose entre los edificios</p>
+    <div class="comments">
+      <div class="comment-item">¡Qué héroe! Me alegra que nadie resultara herido.</div>
+      <div class="comment-item">Spider-Boy cada vez más impresionante.</div>
+      <div class="comment-item">Ese banco estará más seguro gracias a él.</div>
+    </div>
+  </article>
+
+  <aside class="side">
+    <!-- Secundarias -->
+    <section class="secondary" id="recent-secondary" style="display:block;">
+      <h3>Avistamiento de oso cerca de Nueva York</h3>
+      <div class="views">👁 <span class="view-number">3250</span> vistas</div>
+      <div class="cover"><img src="" alt="Imagen placeholder"/></div>
+      <p>Algunos residentes han reportado ver un oso merodeando en los suburbios</p>
+      <div class="comments">
+        <div class="comment-item">¡Cuidado con el oso!</div>
+        <div class="comment-item">Espero que lo capturen sin lastimar al animal.</div>
+      </div>
+    </section>
+    <section class="secondary" id="past-secondary" style="display:none;">
+      <h3>Meteorito cae en la calle durante la noche</h3>
+      <div class="views">👁 <span class="view-number">2875</span> vistas</div>
+      <div class="cover"><img src="" alt="Imagen placeholder"/></div>
+      <p>Se ha encontrado un meteorito en medio de la calle principal de Brooklyn mientras todos dormían</p>
+      <div class="comments">
+        <div class="comment-item">¡Impresionante! Nunca pensé que algo así pasaría.</div>
+      </div>
+    </section>
+
+    <!-- Miembros -->
+    <section class="secondary" id="miembros">
+      <h3>Miembros del periódico</h3>
+      <ul style="margin:0;padding-left:16px;color:var(--muted);font-size:14px;">
+        <li><strong>Líder y Supervisor General:</strong> Ricky Tisher</li>
+        <li><strong>Escritor Principal:</strong> Ricky Tisher</li>
+        <li><strong>Escritores Secundarios:</strong> Stephanie Collins, Mildred Hill, Huey Druce</li>
+        <li><strong>Fotógrafa Principal:</strong> Megan Brook</li>
+        <li><strong>Asistentes de Fotografía:</strong> Joaquin Gutierrez, Emilie Lindsey, Jollie Park</li>
+        <li><strong>Editor Principal:</strong> Stuart Roberts</li>
+        <li><strong>Editores Secundarios:</strong> Madellin Wells, Fathima Alcalá</li>
+        <li><strong>Coordinadores de Imprenta:</strong> Justin Lake, Kelly Howard</li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <div class="contact">
+    <div><strong>Brooklyn Visions</strong></div>
+    <div>📧 contacto@brooklynvisions.edu | ☎️ +1 (555) 123-4567</div>
+    <div style="margin-top:6px;color:var(--muted);font-size:13px">123 Vision Ave, Brooklyn, NY</div>
+  </div>
+  <div class="socials">
+    <a href="#">Instagram</a>
+    <a href="#">Twitter</a>
+    <a href="#">Contacto</a>
+  </div>
+</footer>
+
+<script>
+// Toggle noticias
+const toggleBtn = document.getElementById('toggle-news');
+let showingPast = false;
+function toggleNews(){
+  if(showingPast){
+    document.getElementById('recent-news').style.display='block';
+    document.getElementById('recent-secondary').style.display='block';
+    document.getElementById('past-news').style.display='none';
+    document.getElementById('past-secondary').style.display='none';
+    toggleBtn.textContent = 'Noticias pasadas';
+  } else {
+    document.getElementById('recent-news').style.display='none';
+    document.getElementById('recent-secondary').style.display='none';
+    document.getElementById('past-news').style.display='block';
+    document.getElementById('past-secondary').style.display='block';
+    toggleBtn.textContent = 'Noticias recientes';
+  }
+  showingPast = !showingPast;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function scrollToMembers(){
+  document.getElementById('miembros').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Dark mode
+function toggleDarkMode(){
+  const current = document.body.getAttribute('data-theme');
+  if(current==='dark'){ document.body.removeAttribute('data-theme'); localStorage.setItem('theme','light');}
+  else{ document.body.setAttribute('data-theme','dark'); localStorage.setItem('theme','dark'); }
+}
+if(localStorage.getItem('theme')==='dark'){ document.body.setAttribute('data-theme','dark'); }
+</script>
+</body>
+</html>
+<div id="spider-button">🕷️</div>
+<!-- Modal Pac-Man Araña avanzado -->
+<div id="spider-pacman-modal" style="
+  display:none;
+  position: fixed;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 420px;
+  height: 460px;
+  background: #111;
+  border: 4px solid #2fc5c9;
+  border-radius: 12px;
+  z-index: 1001;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 12px;color:#fff;font-family:monospace;">
+    <span>Pac-Man Araña</span>
+    <button id="close-spider-pacman" style="background:red;color:#fff;border:none;border-radius:4px;padding:2px 6px;cursor:pointer;">X</button>
+  </div>
+  <canvas id="spider-pacman-canvas" width="400" height="400" style="display:block;margin:0 auto;background:#222;border-top:2px solid #2fc5c9;"></canvas>
+  <div style="color:#2fc5c9;text-align:center;font-family:monospace;padding:4px;">Puntaje: <span id="pacman-score">0</span></div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  const pacBtn = document.getElementById('spider-button');
+  const pacModal = document.getElementById('spider-pacman-modal');
+  const closePac = document.getElementById('close-spider-pacman');
+  const canvas = document.getElementById('spider-pacman-canvas');
+  const ctx = canvas.getContext('2d');
+  const scoreEl = document.getElementById('pacman-score');
+
+  const TILE = 20;
+  const ROWS = 20;
+  const COLS = 20;
+  let score = 0;
+  let gameRunning = false;
+
+  // Laberinto: 0=punto, 1=pared
+  const map = [
+    [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+    [1,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],
+    [1,0,1,0,1,0,1,1,0,1,0,1,1,0,1,0,1,0,1,1],
+    [1,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,1],
+    [1,0,1,1,1,1,0,1,1,1,0,1,0,1,1,1,1,0,1,1],
+    [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+    [1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1],
+    [1,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1],
+    [1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,1],
+    [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+    [1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1],
+    [1,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1],
+    [1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,1],
+    [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+    [1,0,1,1,1,1,0,1,1,1,0,1,1,1,1,0,1,1,1,1],
+    [1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1],
+    [1,0,1,1,1,0,1,1,0,1,0,1,1,0,1,1,1,0,1,1],
+    [1,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1],
+    [1,0,1,1,1,1,0,1,1,1,0,1,0,1,1,1,1,0,1,1],
+    [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+  ];
+
+  let pacman = {x:1, y:1, dirX:0, dirY:0};
+  let ghosts = [
+    {x:18, y:1, dirX:1, dirY:0},
+    {x:18, y:18, dirX:-1, dirY:0},
+    {x:1, y:18, dirX:0, dirY:1},
+    {x:10, y:10, dirX:0, dirY:-1},
+  ];
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    // Dibujar laberinto
+    for(let r=0;r<ROWS;r++){
+      for(let c=0;c<COLS;c++){
+        if(map[r][c]===1){
+          ctx.fillStyle = "#2fc5c9";
+          ctx.fillRect(c*TILE,r*TILE,TILE,TILE);
+        } else if(map[r][c]===0){
+          ctx.fillStyle="#2fc5c9";
+          ctx.beginPath();
+          ctx.arc(c*TILE+TILE/2,r*TILE+TILE/2,5,0,Math.PI*2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // Dibujar Pac-Man Araña
+    ctx.font="20px monospace";
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.fillText("🕷️", pacman.x*TILE+TILE/2, pacman.y*TILE+TILE/2);
+
+    // Dibujar fantasmas (payasos)
+    ghosts.forEach(g=>{
+      ctx.fillText("⚪", g.x*TILE+TILE/2, g.y*TILE+TILE/2);
+    });
+
+    // Comer puntos
+    if(map[pacman.y][pacman.x]===0){
+      map[pacman.y][pacman.x]=2; // vacío
+      score++;
+      scoreEl.textContent=score;
+    }
+
+    // Colisión con fantasmas
+    for(let g of ghosts){
+      if(g.x===pacman.x && g.y===pacman.y){ endGame(); return; }
+    }
+  }
+
+  function movePacman(){
+    const nextX = pacman.x+pacman.dirX;
+    const nextY = pacman.y+pacman.dirY;
+    if(map[nextY][nextX]!==1){
+      pacman.x = nextX;
+      pacman.y = nextY;
+    }
+  }
+
+  function moveGhosts(){
+    ghosts.forEach(g=>{
+      let dirs = [
+        {x:0,y:-1},{x:0,y:1},{x:-1,y:0},{x:1,y:0}
+      ];
+      let valid = dirs.filter(d=>map[g.y+d.y][g.x+d.x]!==1);
+      if(valid.length>0){
+        let choice = valid[Math.floor(Math.random()*valid.length)];
+        g.x+=choice.x; g.y+=choice.y;
+      }
+    });
+  }
+
+  function gameLoop(){
+    if(!gameRunning) return;
+    movePacman();
+    moveGhosts();
+    draw();
+  }
+
+  document.addEventListener("keydown", e=>{
+    if(!gameRunning) return;
+    if(e.key==="ArrowUp") pacman.dirX=0,pacman.dirY=-1;
+    if(e.key==="ArrowDown") pacman.dirX=0,pacman.dirY=1;
+    if(e.key==="ArrowLeft") pacman.dirX=-1,pacman.dirY=0;
+    if(e.key==="ArrowRight") pacman.dirX=1,pacman.dirY=0;
+  });
+
+  let loopInterval;
+
+  function startGame(){
+    // reset laberinto
+    for(let r=0;r<ROWS;r++){
+      for(let c=0;c<COLS;c++){
+        if(map[r][c]===2) map[r][c]=0;
+      }
+    }
+    pacman={x:1,y:1,dirX:0,dirY:0};
+    ghosts = [
+      {x:18, y:1},
+      {x:18, y:18},
+      {x:1, y:18},
+      {x:10, y:10},
+    ];
+    score=0; scoreEl.textContent=score;
+    gameRunning=true;
+    if(loopInterval) clearInterval(loopInterval);
+    loopInterval = setInterval(gameLoop,200);
+  }
+
+  function endGame(){
+    gameRunning=false;
+    clearInterval(loopInterval);
+    alert("¡Fin del juego! Puntaje: "+score);
+  }
+
+  // Abrir juego
+  pacBtn.addEventListener('click',()=>{
+    pacModal.style.display='block';
+    startGame();
+  });
+
+  // Cerrar juego
+  closePac.addEventListener('click',()=>{
+    pacModal.style.display='none';
+    gameRunning=false;
+    clearInterval(loopInterval);
+  });
+});
+</script>
+    
+  </body>
+  
+</html>

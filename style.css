@@ -1,0 +1,59 @@
+.lead-article .cover img,
+.secondary .cover img {
+  width: 100%;
+  height: auto; /* Mantiene proporción */
+  object-fit: cover;
+}
+@media (max-width:900px){
+  .main {
+    grid-template-columns:1fr;
+  }
+  .lead-article .cover {
+    height:180px;
+  }
+}
+@media (max-width:600px){
+  body {
+    padding: 20px 10px; /* Menos padding en celulares */
+  }
+  .lead-article .cover {
+    height:150px; /* Ajuste extra para pantallas pequeñas */
+  }
+  .secondary .cover {
+    height:100px;
+  }
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  nav {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+@media (max-width:600px){
+  .lead-article h2 {
+    font-size: 20px;
+  }
+  .secondary h3 {
+    font-size: 16px;
+  }
+  nav a, #dark-mode-btn {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+}
+@media (max-width:600px){
+  .brand h1 {
+    font-size: 22px;
+  }
+  .brand small {
+    font-size: 10px;
+  }
+  .brand div {
+    width: 40px; /* línea turquesa más corta en móvil */
+    height: 2px;
+  }
+}
